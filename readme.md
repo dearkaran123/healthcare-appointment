@@ -23,12 +23,15 @@ You can try the live demo : [https://phclsystem.com/healthcare-appointment/)
 
 user: test@test.com | password: test123
 
+https://github.com/dearkaran123/healthcare-appointment
+
+## API POSTMAN Collection Healthcare Appointment API Live.postman_collection.json
 
 ## Installation
 
 ```
-git clone https://github.com/milon/laravel-blog.git blog
-cd blog
+git clone https://github.com/dearkaran123/healthcare-appointment.git healthcare-appointment
+cd healthcare-appointment
 composer install
 cp .env.example .env
 php artisan key:generate
