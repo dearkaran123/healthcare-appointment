@@ -1,0 +1,1187 @@
+{
+	"info": {
+		"_postman_id": "e35f9163-3c70-43ae-9458-d156f10a4885",
+		"name": "Healthcare Appointment API Live",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7022197"
+	},
+	"item": [
+		{
+			"name": "Get Access Token or Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"test@test.com\",\r\n    \"password\": \"test123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/auth/token",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"token"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Access Token or Login",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"test@test.com\",\r\n    \"password\": \"test123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"token"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/7.4.33"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "172"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Vary",
+							"value": "Accept-Encoding"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 17:28:30 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "LiteSpeed"
+						},
+						{
+							"key": "platform",
+							"value": "hostinger"
+						},
+						{
+							"key": "panel",
+							"value": "hpanel"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "upgrade-insecure-requests"
+						},
+						{
+							"key": "alt-svc",
+							"value": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, h3-Q050=\":443\"; ma=2592000, h3-Q046=\":443\"; ma=2592000, h3-Q043=\":443\"; ma=2592000, quic=\":443\"; ma=2592000; v=\"43,46\""
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"name\": \"Test User\",\n        \"email\": \"test@test.com\",\n        \"created_at\": \"17-12-2025 05:58\",\n        \"api_token\": \"SyTlkgbyYDLNZYOXGuK9kq5d03K51YIVbUjq21TG25bbAqtCct\",\n        \"is_admin\": false\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Book Appointment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"doctor_id\": 1,\r\n    \"patient_id\": 1,\r\n    \"appointment_date\": \"2025-12-20 16:00\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Book Appointment",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"doctor_id\": 1,\r\n    \"patient_id\": 1,\r\n    \"appointment_date\": \"2025-12-20 16:00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/appointments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 11:41:05 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "58"
+						},
+						{
+							"key": "Content-Length",
+							"value": "161"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"appointment_date\": \"2025-12-20 16:00\",\n    \"updated_at\": \"2025-12-17T11:41:05.000000Z\",\n    \"created_at\": \"2025-12-17T11:41:05.000000Z\",\n    \"id\": 7\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Appointment",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"doctor_id\": 1,\r\n    \"patient_id\": 1,\r\n    \"appointment_date\": \"2025-12-20 18:00\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments/2",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"2"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Update Appointment",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"doctor_id\": 1,\r\n    \"patient_id\": 1,\r\n    \"appointment_date\": \"2025-12-20 18:00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/appointments/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"2"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 11:55:59 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "58"
+						},
+						{
+							"key": "Content-Length",
+							"value": "193"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 2,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"appointment_date\": \"2025-12-20 18:00\",\n    \"status\": \"pending\",\n    \"notes\": null,\n    \"created_at\": \"2025-12-17T11:35:52.000000Z\",\n    \"updated_at\": \"2025-12-17T11:55:59.000000Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Confirm Appointment",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"confirmed\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/appointments/8/status",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"8",
+						"status"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Confirm Appointment",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"confirmed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/appointments/2/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"2",
+								"status"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 12:48:13 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "57"
+						},
+						{
+							"key": "Content-Length",
+							"value": "273"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": true,\n    \"message\": \"Appointment status updated to confirmed\",\n    \"data\": {\n        \"id\": 2,\n        \"doctor_id\": 1,\n        \"patient_id\": 1,\n        \"appointment_date\": \"2025-12-20 18:00:00\",\n        \"status\": \"confirmed\",\n        \"notes\": null,\n        \"created_at\": \"2025-12-17T11:35:52.000000Z\",\n        \"updated_at\": \"2025-12-17T12:48:13.000000Z\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Appointment",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Appointment",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/appointments/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"1"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 11:41:59 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "196"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"appointment_date\": \"2025-12-20 10:00:00\",\n    \"status\": \"pending\",\n    \"notes\": null,\n    \"created_at\": \"2025-12-17T11:32:50.000000Z\",\n    \"updated_at\": \"2025-12-17T11:32:50.000000Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get All Appointment",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Appointment",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/appointments/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"1"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 11:41:59 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "196"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"doctor_id\": 1,\n    \"patient_id\": 1,\n    \"appointment_date\": \"2025-12-20 10:00:00\",\n    \"status\": \"pending\",\n    \"notes\": null,\n    \"created_at\": \"2025-12-17T11:32:50.000000Z\",\n    \"updated_at\": \"2025-12-17T11:32:50.000000Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Cancel Appointment",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/appointments/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"appointments",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Cancel Appointment",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/appointments/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"appointments",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 12:08:51 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "58"
+						},
+						{
+							"key": "Content-Length",
+							"value": "60"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": true,\n    \"message\": \"Appointment deleted successfully\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Available Doctors",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/doctors/available?specialization=cardiology",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"doctors",
+						"available"
+					],
+					"query": [
+						{
+							"key": "specialization",
+							"value": "cardiology"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Available Doctors",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/doctors/available?specialization=cardiology",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"doctors",
+								"available"
+							],
+							"query": [
+								{
+									"key": "specialization",
+									"value": "cardiology"
+								}
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 12:14:24 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "680"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"current_page\": 1,\n    \"data\": [\n        {\n            \"id\": 5,\n            \"name\": \"Elenora Greenholt\",\n            \"specialization\": \"Cardiology\",\n            \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        }\n    ],\n    \"first_page_url\": \"http://localhost/inter/healthcare-appointment/public/api/doctors/available?page=1\",\n    \"from\": 1,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://localhost/inter/healthcare-appointment/public/api/doctors/available?page=1\",\n    \"next_page_url\": null,\n    \"path\": \"http://localhost/inter/healthcare-appointment/public/api/doctors/available\",\n    \"per_page\": 10,\n    \"prev_page_url\": null,\n    \"to\": 1,\n    \"total\": 1\n}"
+				}
+			]
+		},
+		{
+			"name": "All Patients",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/allPatients",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"allPatients"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "All Patients",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/allPatients",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"allPatients"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 12:30:27 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "Apache/2.4.51 (Win64) PHP/8.0.13"
+						},
+						{
+							"key": "Vary",
+							"value": "Authorization"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.0.13"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2556"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"current_page\": 1,\n    \"data\": [\n        {\n            \"id\": 10,\n            \"name\": \"Henriette Heidenreich\",\n            \"email\": \"xlegros@example.net\",\n            \"phone\": \"1-530-627-8730 x8869\",\n            \"date_of_birth\": \"1987-06-29\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 9,\n            \"name\": \"Prof. Karolann Lind\",\n            \"email\": \"ebert.jalen@example.org\",\n            \"phone\": \"+1-265-992-7806\",\n            \"date_of_birth\": \"2007-09-24\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 8,\n            \"name\": \"Dr. Demario Hackett\",\n            \"email\": \"muriel.greenfelder@example.net\",\n            \"phone\": \"298.350.7408 x084\",\n            \"date_of_birth\": \"1987-10-26\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 7,\n            \"name\": \"Alison Olson\",\n            \"email\": \"xrobel@example.org\",\n            \"phone\": \"1-935-322-7769 x4897\",\n            \"date_of_birth\": \"1978-07-05\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 6,\n            \"name\": \"Gage Rodriguez\",\n            \"email\": \"gulgowski.esmeralda@example.net\",\n            \"phone\": \"937.242.1832\",\n            \"date_of_birth\": \"2018-12-22\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 5,\n            \"name\": \"Mr. Judson Runolfsdottir\",\n            \"email\": \"tara30@example.net\",\n            \"phone\": \"1-335-653-6788 x201\",\n            \"date_of_birth\": \"2018-09-08\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 4,\n            \"name\": \"Otha Kshlerin DVM\",\n            \"email\": \"dkemmer@example.com\",\n            \"phone\": \"1-520-404-4681 x26746\",\n            \"date_of_birth\": \"1993-06-03\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"Prof. Jared Stoltenberg\",\n            \"email\": \"smitham.herman@example.net\",\n            \"phone\": \"260.288.7564 x58023\",\n            \"date_of_birth\": \"1979-07-09\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Leonora Trantow\",\n            \"email\": \"curtis.schneider@example.net\",\n            \"phone\": \"+1-439-873-2954\",\n            \"date_of_birth\": \"1997-10-25\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Kathryn Monahan DVM\",\n            \"email\": \"may31@example.com\",\n            \"phone\": \"806.478.4041\",\n            \"date_of_birth\": \"2004-03-03\",\n            \"created_at\": \"2025-12-17T11:28:14.000000Z\",\n            \"updated_at\": \"2025-12-17T11:28:14.000000Z\"\n        }\n    ],\n    \"first_page_url\": \"http://localhost/inter/healthcare-appointment/public/api/allPatients?page=1\",\n    \"from\": 1,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://localhost/inter/healthcare-appointment/public/api/allPatients?page=1\",\n    \"next_page_url\": null,\n    \"path\": \"http://localhost/inter/healthcare-appointment/public/api/allPatients\",\n    \"per_page\": 10,\n    \"prev_page_url\": null,\n    \"to\": 10,\n    \"total\": 10\n}"
+				}
+			]
+		},
+		{
+			"name": "Get patient's appointment history",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/patients/1/appointments",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"patients",
+						"1",
+						"appointments"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get patient's appointment history",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/patients/1/appointments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"patients",
+								"1",
+								"appointments"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Connection",
+							"value": "Keep-Alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5, max=100"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/7.4.33"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "X-RateLimit-Limit",
+							"value": "60"
+						},
+						{
+							"key": "X-RateLimit-Remaining",
+							"value": "59"
+						},
+						{
+							"key": "Content-Length",
+							"value": "585"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "br"
+						},
+						{
+							"key": "Vary",
+							"value": "Accept-Encoding"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 17 Dec 2025 19:01:47 GMT"
+						},
+						{
+							"key": "Server",
+							"value": "LiteSpeed"
+						},
+						{
+							"key": "platform",
+							"value": "hostinger"
+						},
+						{
+							"key": "panel",
+							"value": "hpanel"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "upgrade-insecure-requests"
+						},
+						{
+							"key": "alt-svc",
+							"value": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, h3-Q050=\":443\"; ma=2592000, h3-Q046=\":443\"; ma=2592000, h3-Q043=\":443\"; ma=2592000, quic=\":443\"; ma=2592000; v=\"43,46\""
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": true,\n    \"patient\": {\n        \"id\": 1,\n        \"name\": \"Kathryn Monahan DVM\"\n    },\n    \"appointments\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 2,\n                \"doctor_id\": 1,\n                \"patient_id\": 1,\n                \"appointment_date\": \"2025-12-20 18:00:00\",\n                \"status\": \"confirmed\",\n                \"notes\": null,\n                \"created_at\": \"2025-12-17T06:05:52.000000Z\",\n                \"updated_at\": \"2025-12-17T18:06:43.000000Z\",\n                \"doctors\": {\n                    \"id\": 1,\n                    \"name\": \"Lea Gusikowski\",\n                    \"specialization\": \"Neurology\",\n                    \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n                    \"created_at\": \"2025-12-17T05:58:14.000000Z\",\n                    \"updated_at\": \"2025-12-17T05:58:14.000000Z\"\n                }\n            },\n            {\n                \"id\": 7,\n                \"doctor_id\": 1,\n                \"patient_id\": 1,\n                \"appointment_date\": \"2025-12-20 16:00:00\",\n                \"status\": \"pending\",\n                \"notes\": null,\n                \"created_at\": \"2025-12-17T06:11:05.000000Z\",\n                \"updated_at\": \"2025-12-17T06:11:05.000000Z\",\n                \"doctors\": {\n                    \"id\": 1,\n                    \"name\": \"Lea Gusikowski\",\n                    \"specialization\": \"Neurology\",\n                    \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n                    \"created_at\": \"2025-12-17T05:58:14.000000Z\",\n                    \"updated_at\": \"2025-12-17T05:58:14.000000Z\"\n                }\n            },\n            {\n                \"id\": 3,\n                \"doctor_id\": 1,\n                \"patient_id\": 1,\n                \"appointment_date\": \"2025-12-20 14:00:00\",\n                \"status\": \"confirmed\",\n                \"notes\": null,\n                \"created_at\": \"2025-12-17T06:06:22.000000Z\",\n                \"updated_at\": \"2025-12-17T18:07:30.000000Z\",\n                \"doctors\": {\n                    \"id\": 1,\n                    \"name\": \"Lea Gusikowski\",\n                    \"specialization\": \"Neurology\",\n                    \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n                    \"created_at\": \"2025-12-17T05:58:14.000000Z\",\n                    \"updated_at\": \"2025-12-17T05:58:14.000000Z\"\n                }\n            },\n            {\n                \"id\": 8,\n                \"doctor_id\": 1,\n                \"patient_id\": 1,\n                \"appointment_date\": \"2025-12-20 12:00:00\",\n                \"status\": \"confirmed\",\n                \"notes\": null,\n                \"created_at\": \"2025-12-17T18:06:16.000000Z\",\n                \"updated_at\": \"2025-12-17T18:24:41.000000Z\",\n                \"doctors\": {\n                    \"id\": 1,\n                    \"name\": \"Lea Gusikowski\",\n                    \"specialization\": \"Neurology\",\n                    \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n                    \"created_at\": \"2025-12-17T05:58:14.000000Z\",\n                    \"updated_at\": \"2025-12-17T05:58:14.000000Z\"\n                }\n            },\n            {\n                \"id\": 1,\n                \"doctor_id\": 1,\n                \"patient_id\": 1,\n                \"appointment_date\": \"2025-12-20 10:00:00\",\n                \"status\": \"cancelled\",\n                \"notes\": null,\n                \"created_at\": \"2025-12-17T06:02:50.000000Z\",\n                \"updated_at\": \"2025-12-17T06:35:57.000000Z\",\n                \"doctors\": {\n                    \"id\": 1,\n                    \"name\": \"Lea Gusikowski\",\n                    \"specialization\": \"Neurology\",\n                    \"availability_schedule\": \"{\\\"mon\\\":[\\\"09:00-12:00\\\",\\\"14:00-17:00\\\"],\\\"tue\\\":[\\\"10:00-13:00\\\"]}\",\n                    \"created_at\": \"2025-12-17T05:58:14.000000Z\",\n                    \"updated_at\": \"2025-12-17T05:58:14.000000Z\"\n                }\n            }\n        ],\n        \"first_page_url\": \"https://phclsystem.com/healthcare-appointment/api/patients/1/appointments?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://phclsystem.com/healthcare-appointment/api/patients/1/appointments?page=1\",\n        \"next_page_url\": null,\n        \"path\": \"https://phclsystem.com/healthcare-appointment/api/patients/1/appointments\",\n        \"per_page\": 10,\n        \"prev_page_url\": null,\n        \"to\": 5,\n        \"total\": 5\n    }\n}"
+				}
+			]
+		}
+	]
+}
